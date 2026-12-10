@@ -1,15 +1,19 @@
 const {app,BrowserWindow} = require('electron')
+const path = require('path')
 
 function createWindow(){
     const win = new BrowserWindow({
         width:800,
         height:600,
         autoHideMenuBar:true,
+        webPreferences:{
+            preload:path.resolve(__dirname,'./preload.js')
+        }
     })
     win.loadFile('./pages/index.html')
 }
 
-console.log(process.versions.chrome)
+
 
 app.on('ready',()=>{
     console.log('应用准备完毕了!!!')
