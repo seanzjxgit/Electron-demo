@@ -1,5 +1,10 @@
-const {app,BrowserWindow} = require('electron')
+const {app,BrowserWindow,ipcMain} = require('electron')
 const path = require('path')
+const fs = require('fs')
+
+function writeFile(_,data){
+    fs.writeFileSync('E:/Electron-test/hello.txt',data)
+}
 
 function createWindow(){
     const win = new BrowserWindow({
@@ -10,6 +15,7 @@ function createWindow(){
             preload:path.resolve(__dirname,'./preload.js')
         }
     })
+    ipcMain.on('file-save',writeFile)
     win.loadFile('./pages/index.html')
 }
 

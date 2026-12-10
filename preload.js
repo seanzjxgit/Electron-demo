@@ -1,8 +1,11 @@
 console.log('preload',process.version)
-const { contextBridge } = require("electron")
+const { contextBridge,ipcRenderer } = require("electron")
 
 contextBridge.exposeInMainWorld('myAPI',{
-    version:process.version
+    version:process.version,
+    saveFile:(data)=>{
+        ipcRenderer.send('file-save',data)
+    }
 })
 
 
