@@ -6,5 +6,5 @@ app.on('ready',()=>{
         height:600,
         autoHideMenuBar:true,
     })
-    win.loadURL('https://www.google.com')
+    win.loadFile('./pages/index.html')
 })
