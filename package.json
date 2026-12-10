@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "nodemon --exec electron ."
   },
   "dependencies": {
     "debug": "^4.4.3",
@@ -21,6 +21,7 @@
     "undici-types": "^7.24.6"
   },
   "devDependencies": {
-    "electron": "^45.7.0"
+    "electron": "^45.7.0",
+    "nodemon": "^3.1.14"
   }
 }
