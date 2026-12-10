@@ -9,6 +9,8 @@ function createWindow(){
     win.loadFile('./pages/index.html')
 }
 
+console.log(process.versions.chrome)
+
 app.on('ready',()=>{
     console.log('应用准备完毕了!!!')
     createWindow()
