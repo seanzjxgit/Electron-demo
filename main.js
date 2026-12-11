@@ -6,6 +6,12 @@ function writeFile(_,data){
     fs.writeFileSync('E:/Electron-test/hello.txt',data)
 }
 
+function readFile(){
+    const res = fs.readFileSync('E:/Electron-test/hello.txt').toString()
+    return res
+
+}
+
 function createWindow(){
     const win = new BrowserWindow({
         width:800,
@@ -16,6 +22,7 @@ function createWindow(){
         }
     })
     ipcMain.on('file-save',writeFile)
+    ipcMain.handle('file-read',readFile)
     win.loadFile('./pages/index.html')
 }
 
